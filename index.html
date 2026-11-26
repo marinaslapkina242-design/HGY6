@@ -4,92 +4,417 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RuDesktop для тебя ♡</title>
-<style>
-* { box-sizing: border-box; }
+<meta name="theme-color" content="#130a25">
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#ffe1f0,#e9d8ff,#dceaff);
-  color: #59435f;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
+<title>RuDesktop for Girl 💜</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.card {
-  max-width: 520px;
-  width: 100%;
-  text-align: center;
-  padding: 45px 28px;
-  background: rgba(255,255,255,.75);
-  border: 1px solid white;
-  border-radius: 30px;
-  box-shadow: 0 15px 50px #aa83bd35;
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Comfortaa', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 0%, #512b83, transparent 60%),
+        linear-gradient(135deg, #10091e, #24133d, #10091e);
+}
+
+#effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #e4c4ff;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: 1; transform: scale(1.4); }
 }
 
 .heart {
-  font-size: 55px;
+    position: absolute;
+    bottom: -40px;
+    color: #d7a4ff;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 950px;
+    margin: auto;
+    padding: 25px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    color: #e5c7ff;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.nav-text {
+    color: #bd9bdf;
+    font-size: 12px;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 10px 65px;
+}
+
+.main-icon {
+    font-size: 75px;
+    display: inline-block;
+    filter: drop-shadow(0 0 25px #bd75ff);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.12); }
 }
 
 h1 {
-  color: #bd70ad;
-  font-size: 34px;
+    margin-top: 20px;
+    font-size: clamp(32px, 7vw, 58px);
+    background: linear-gradient(90deg, #fff, #d6a5ff, #f3caff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
-p {
-  line-height: 1.7;
-  color: #806b86;
+.subtitle {
+    max-width: 580px;
+    margin: 22px auto;
+    line-height: 1.8;
+    color: #cbb9df;
+    font-size: 14px;
 }
 
-.download {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 17px 30px;
-  border-radius: 18px;
-  background: linear-gradient(90deg,#e99acb,#b99af5);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
 }
 
-.download:hover {
-  transform: scale(1.06);
+.btn {
+    display: inline-block;
+    padding: 17px 27px;
+    border-radius: 17px;
+    text-decoration: none;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+    cursor: pointer;
 }
 
-.small {
-  font-size: 12px;
-  margin-top: 25px;
+.primary {
+    color: white;
+    background: linear-gradient(110deg, #914ee9, #c17aff);
+    box-shadow: 0 0 30px #a45bff55;
+}
+
+.secondary {
+    color: #e5caff;
+    border: 1px solid #a477d1;
+    background: #ffffff08;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 0 35px #bd7aff99;
+}
+
+.section {
+    margin: 25px 0;
+    padding: 35px;
+    border-radius: 25px;
+    background: #ffffff09;
+    border: 1px solid #c18cff35;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 50px #00000020;
+}
+
+.section h2 {
+    color: #e1bcff;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.section p {
+    color: #cbb9df;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.feature {
+    padding: 22px;
+    border-radius: 18px;
+    background: #a76bff12;
+    border: 1px solid #b78aff25;
+}
+
+.feature span {
+    font-size: 30px;
+}
+
+.feature h3 {
+    color: #e5caff;
+    margin: 13px 0;
+    font-size: 14px;
+}
+
+.feature p {
+    font-size: 11px;
+}
+
+.download-card {
+    text-align: center;
+}
+
+.version {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 30px;
+    background: #a66aff22;
+    border: 1px solid #b889ff55;
+    color: #e4c6ff;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.download-card p {
+    margin-bottom: 15px;
+}
+
+footer {
+    padding: 35px 10px;
+    text-align: center;
+    color: #a68cbe;
+    font-size: 11px;
+    line-height: 2;
+}
+
+@media(max-width: 500px) {
+    .hero {
+        padding-top: 60px;
+    }
+
+    .section {
+        padding: 25px 20px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    nav {
+        gap: 10px;
+    }
 }
 </style>
 </head>
+
 <body>
 
-<div class="card">
-  <div class="heart">♡</div>
-  <h1>RuDesktop</h1>
-  <p>Привет, солнышко! 🌸</p>
-  <p>
-    Здесь ты можешь скачать RuDesktop
-    для удалённого доступа к компьютеру.
-  </p>
+<div id="effects"></div>
 
-  <a class="download"
-     href="https://rudesktop.ru/downloads/"
-     target="_blank"
-     rel="noopener noreferrer">
-     ♡ Скачать RuDesktop
-  </a>
+<div class="container">
 
-  <p class="small">
-    Скачивание с официального сайта RuDesktop.
-    Сделано с любовью 💗
-  </p>
+<nav>
+    <div class="logo">💜 RuDesktop</div>
+    <div class="nav-text">Made with love ♡</div>
+</nav>
+
+<header class="hero">
+
+    <div class="main-icon">💜</div>
+
+    <h1>RuDesktop for Girl</h1>
+
+    <p class="subtitle">
+        Добро пожаловать в наш маленький фиолетовый мир!
+        Здесь ты можешь скачать RuDesktop
+        одним нажатием кнопки. ✨
+    </p>
+
+    <div class="buttons">
+
+        <a class="btn primary"
+           href="https://github.com/ТВОЙ-НИК/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
+           ♡ Скачать RuDesktop
+        </a>
+
+        <a class="btn secondary"
+           href="#about">
+           Узнать больше ✨
+        </a>
+
+    </div>
+
+</header>
+
+<section class="section" id="about">
+
+    <h2>🌸 Что такое RuDesktop?</h2>
+
+    <p>
+        RuDesktop — программа для удалённого доступа
+        к компьютерам. Она позволяет подключаться
+        к другому устройству и управлять им удалённо.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <h2>✨ Почему RuDesktop?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <span>🖥️</span>
+            <h3>Удалённый доступ</h3>
+            <p>Подключение к компьютеру на расстоянии.</p>
+        </div>
+
+        <div class="feature">
+            <span>💜</span>
+            <h3>Удобство</h3>
+            <p>Всё необходимое для удалённой работы.</p>
+        </div>
+
+        <div class="feature">
+            <span>🌷</span>
+            <h3>Для Windows</h3>
+            <p>Установщик для 64-битной Windows.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section download-card">
+
+    <h2>💗 Скачать программу</h2>
+
+    <div class="version">VERSION 3.1.278 · x64</div>
+
+    <p>
+        Установщик RuDesktop для Windows.
+        Нажми кнопку ниже, чтобы начать скачивание.
+    </p>
+
+    <a class="btn primary"
+       href="https://github.com/ТВОЙ-НИК/rudesktop-girl/releases/latest/download/rudesktop-3.1.278-x64.msi">
+       📥 Скачать .MSI файл
+    </a>
+
+    <p style="margin-top:20px;font-size:11px;">
+        Если загрузка не начинается, проверь ссылку
+        на опубликованный релиз GitHub.
+    </p>
+
+</section>
+
+<section class="section">
+
+    <h2>📋 Как установить?</h2>
+
+    <p>
+        1. Нажми кнопку скачивания.<br>
+        2. Дождись загрузки MSI-файла.<br>
+        3. Открой скачанный установщик.<br>
+        4. Следуй инструкциям установщика Windows.<br>
+        5. Готово! 💜
+    </p>
+
+</section>
+
+<footer>
+    Made with 💜 and a little magic<br>
+    RuDesktop for Girl © 2026<br>
+    Неофициальная фан-страница. Не связана с разработчиками RuDesktop.
+</footer>
+
 </div>
+
+<script>
+
+// Звёздочки
+const effects = document.getElementById('effects');
+
+for (let i = 0; i < 75; i++) {
+    const star = document.createElement('span');
+
+    star.className = 'star';
+    star.textContent = '✦';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.fontSize = (8 + Math.random() * 13) + 'px';
+    star.style.animationDelay = Math.random() * 4 + 's';
+
+    effects.appendChild(star);
+}
+
+// Летающие сердечки
+function createHeart() {
+    const heart = document.createElement('span');
+
+    heart.className = 'heart';
+    heart.textContent = Math.random() > 0.5 ? '♡' : '♥';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (7 + Math.random() * 5) + 's';
+
+    effects.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 13000);
+}
+
+setInterval(createHeart, 900);
+
+</script>
 
 </body>
 </html>
